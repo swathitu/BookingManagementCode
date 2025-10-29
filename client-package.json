@@ -1,5 +1,6 @@
 {
-    "name": "bookingapplication",
-    "version": "0.0.1",
-    "homepage": "index.html"
+    "name": "client",
+    "version": "0.0.7",
+    "homepage": "/__catalyst/auth/login",
+    "login_redirect": "index.html"
 }

@@ -1,25 +1,99 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { HashRouter, Route, Routes } from "react-router-dom";
+import Home from './components/Home';
+import Header from './Header';
+import BookRoom from './components/BookRoom';
+import CancelBooking from './components/CancelBookings';
+import Logout from './components/Logout';
+import CancelRedirect from './components/CancelRedirect';
+import Calendar from './components/Calendar';
+import OpenRequests from './components/OpenRequests';
+import ClosedRequests from './components/ClosedRequests';
+import ProtectedRoute from './ProtectedRoute';
+import NotAuthorized from './components/not-authorized';
+import { UserProvider } from './UserContext';  // <-- Import the provider
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserProvider> {/* <-- Wrap everything in the provider! */}
+      <HashRouter>
+        <Header />
+        <Routes>
+          {/* IT Team Exclusive Route */}
+          <Route
+            path='/itteam/openrequests'
+            element={
+              <ProtectedRoute allowedRoles={["IT Team"]}>
+                <OpenRequests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/itteam/closedrequests'
+            element={
+              <ProtectedRoute allowedRoles={["IT Team"]}>
+                <ClosedRequests />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Only appuser can access these */}
+          <Route
+            path='/'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <Home />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/calendar'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <Calendar />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/booking'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <BookRoom />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/cancel-booking'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <CancelBooking />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/logout'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <Logout title={undefined} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/cancel-redirect'
+            element={
+              <ProtectedRoute allowedRoles={["App User"]}>
+                <CancelRedirect />
+              </ProtectedRoute>
+            }
+          />
+          {/* Not Authorized Page */}
+          <Route
+            path='/not-authorized'
+            element={<NotAuthorized />}
+          />
+        </Routes>
+      </HashRouter>
+    </UserProvider>
   );
 }
 
