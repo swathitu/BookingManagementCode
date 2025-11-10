@@ -3,9 +3,10 @@ import { useUser } from "./UserContext";
 import { PopoverGroup } from "@headlessui/react";
 import { Bars3Icon } from "@heroicons/react/24/outline";
 import gjlogo from "./gjlogo.jpg";
+import VisitorLaptopReports from "./components/VistorLaptopReports";
 
-function menuForRole(role) {
-  if (role === "App User") {
+function menuForRole(role) {  
+  if (role === "App User" ) {
     return {
       Home: "/#/",
       "Bookings Calendar": "/#/calendar",
@@ -13,12 +14,23 @@ function menuForRole(role) {
       "Cancel Bookings": "/#/cancel-booking",
     };
   }
+  if (role === "Bhagya_s role") {
+    return {
+      Home: "/#/",
+      "Bookings Calendar": "/#/calendar",
+      "Book Conference Room": "/#/booking",
+      "Cancel Bookings": "/#/cancel-booking",
+      "Visitor Laptop Reports":"/#/VisitorLaptopReports",
+    };
+  }  
   if (role === "IT Team") {
     return {
       "Open Requests": "/#/itteam/openrequests",
       "Closed Requests": "/#/itteam/closedrequests",
+      "Visitor Laptop Reports":"/#/itteam/VisitorLaptopReports",
     };
   }
+
   return {};
 }
 
@@ -42,7 +54,7 @@ export default function Header() {
     >
       <nav
         aria-label="Global"
-        className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-6"
+        className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-1"
       >
         {/* Logo and Branding */}
         <div className="flex items-center space-x-4">
@@ -71,7 +83,7 @@ export default function Header() {
           </button>
         </div>
         {/* Desktop Navigation */}
-        <PopoverGroup className="hidden lg:flex lg:gap-4 lg:items-center">
+        <PopoverGroup className="hidden lg:flex lg:gap-3 lg:items-center">
           {Object.entries(menuItems).map(([item, path]) => (
             <a
               key={item}

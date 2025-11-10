@@ -64,7 +64,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
       (r) =>
         typeof r === "string" &&
         (r.trim().toLowerCase() === "app user" ||
-          r.trim().toLowerCase() === "it team")
+          r.trim().toLowerCase() === "it team"||
+          r.trim().toLowerCase() === "bhagya_s role")
     );
     return match ? (match as string).trim() : "undefined";
   }, []);

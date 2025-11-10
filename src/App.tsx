@@ -11,6 +11,7 @@ import OpenRequests from './components/OpenRequests';
 import ClosedRequests from './components/ClosedRequests';
 import ProtectedRoute from './ProtectedRoute';
 import NotAuthorized from './components/not-authorized';
+import VisitorLaptop from './components/VistorLaptopReports';
 import { UserProvider } from './UserContext';  // <-- Import the provider
 
 function App() {
@@ -36,12 +37,20 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path='/itteam/VisitorLaptopReports'
+            element={
+              <ProtectedRoute allowedRoles={["IT Team"]}>
+                <VisitorLaptop />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Only appuser can access these */}
           <Route
             path='/'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <Home />
               </ProtectedRoute>
             }
@@ -49,7 +58,7 @@ function App() {
           <Route
             path='/calendar'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <Calendar />
               </ProtectedRoute>
             }
@@ -57,7 +66,7 @@ function App() {
           <Route
             path='/booking'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <BookRoom />
               </ProtectedRoute>
             }
@@ -65,7 +74,7 @@ function App() {
           <Route
             path='/cancel-booking'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <CancelBooking />
               </ProtectedRoute>
             }
@@ -73,7 +82,7 @@ function App() {
           <Route
             path='/logout'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <Logout title={undefined} />
               </ProtectedRoute>
             }
@@ -81,11 +90,19 @@ function App() {
           <Route
             path='/cancel-redirect'
             element={
-              <ProtectedRoute allowedRoles={["App User"]}>
+              <ProtectedRoute allowedRoles={["App User", "Bhagya_s role"]}>
                 <CancelRedirect />
               </ProtectedRoute>
             }
           />
+          <Route
+            path='/VisitorLaptopReports'
+            element={
+              <ProtectedRoute allowedRoles={["Bhagya_s role", "IT Team"]}>
+                <VisitorLaptop />
+              </ProtectedRoute>
+            }
+          />          
           {/* Not Authorized Page */}
           <Route
             path='/not-authorized'
